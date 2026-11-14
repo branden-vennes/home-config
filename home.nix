@@ -99,6 +99,10 @@ in {
     extraConfig = ''
       set -g status-left-length 40
       set -g status-style bg=default
+
+      set -as terminal-features 'xterm-kitty:cstyle'
+      set -g default-terminal "tmux-256color"
+      set -ga terminal-overrides '*:Ss=\E[%p1%d q:Se=\E[ q'
     '';
   };
 
@@ -129,6 +133,7 @@ in {
 
   programs.kitty = {
     enable = true;
+
     font = {
       name = "GoMono Nerd Font";
       size = 14;
@@ -136,7 +141,26 @@ in {
     # light: "Novel";
     # dark: "BirdsOfParadise"
     themeFile = "BirdsOfParadise";
-  };
+
+    shellIntegration = {
+      mode = "no-cursor";
+
+      enableZshIntegration = true;
+    };
+
+    settings = {
+      cursor_shape = "block";
+      cursor_blink_interval = "1 ease-in-out";
+    };
+  } // (
+    if isLinux
+    then {
+      settings = {
+        linux_display_server = "x11";
+      };
+    }
+    else {}
+  );
 
   programs.neovim = with pkgs; import ./neovim.nix {
     inherit vimPlugins;
