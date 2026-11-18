@@ -29,7 +29,9 @@
       # themes
       token
       citruszest-nvim
+      interlinked-nvim
 
+      # other
       nvim-metals
     ]
   );
@@ -196,9 +198,14 @@
       Citruszest.setup({})
       -- end    Citruszest
 
+      -- start  Interlinked
+      local Interlinked = require("interlinked")
+      Interlinked.setup({})
+      -- end    Interlinked
+
       -- start  Colorscheme
       vim.o.background = "dark"
-      vim.cmd("colorscheme token-meridian")
+      vim.cmd("colorscheme interlinked")
       -- end    Colorscheme
 
       -- start  LSP

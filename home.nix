@@ -140,7 +140,7 @@ in {
     };
     # light: "Novel";
     # dark: "BirdsOfParadise"
-    themeFile = "BirdsOfParadise";
+    themeFile = "NightLion_V2";
 
     shellIntegration = {
       mode = "no-cursor";
