@@ -3,9 +3,10 @@
 let
   username = "branden";
   isLinux = pkgs.stdenv.hostPlatform.isLinux;
+  homeDirectory = if isLinux then "/home/branden" else "/Users/branden";
 in {
   home.username = username;
-  home.homeDirectory = if isLinux then "/home/branden" else "/Users/branden";
+  home.homeDirectory = homeDirectory;
 
   home.stateVersion = "26.05";
   nixpkgs.config.allowUnfree = true;
@@ -138,9 +139,12 @@ in {
       name = "GoMono Nerd Font";
       size = 14;
     };
-    # light: "Novel";
-    # dark: "BirdsOfParadise"
-    themeFile = "NightLion_V2";
+
+    autoThemeFiles = {
+      light = "grass";
+      dark = "red_alert";
+      noPreference = "grass";
+    };
 
     shellIntegration = {
       mode = "no-cursor";
@@ -166,6 +170,41 @@ in {
     inherit vimPlugins;
     inherit awesomeNeovimPlugins;
     inherit lombok;
+    inherit homeDirectory;
+
+    strings = lib.strings;
+
+    custom-plugins = {
+      intellij-lsp-nvim = pkgs.vimUtils.buildVimPlugin {
+        name = "intellij-lsp-nvim";
+        src = pkgs.fetchFromGitHub {
+          owner = "JetBrains";
+          repo = "intellij-lsp.nvim";
+          rev = "4e0ec7eda088dbf3e183107867d78cb4a4e31d1b";
+          sha256 = "sha256-fZLei3SoJWCY6TMYP8hgNlxIuEe/gw35BfibcSjrkMU=";
+        };
+      };
+
+      christmas-nvim = pkgs.vimUtils.buildVimPlugin {
+        name = "christmas-nvim";
+        src = pkgs.fetchFromGitHub {
+          owner = "ChaseRensberger";
+          repo = "christmas.nvim";
+          rev = "3618d70e37c0c0b3d09b083e7ac2340c74532767";
+          sha256 = "jKv0IHai9JOsfD74AZefC5TpMsf2cfNOz0OOpRbSALw=";
+        };
+      };
+
+      nord-light-nvim = pkgs.vimUtils.buildVimPlugin {
+        name = "nord-light-nvim";
+        src = pkgs.fetchFromGitHub {
+          owner = "nord-light";
+          repo = "neovim";
+          rev = "1170dd2b87b5f24da8520b1e2fb2575e3af43365";
+          sha256 = "oVjQucbo8CvCQDoWhaocoJ4IXKOtDR4uVnTNjav/e+0=";
+        };
+      };
+    };
   };
 
   programs.firefox = {
