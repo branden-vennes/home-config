@@ -156,15 +156,7 @@ in {
       cursor_shape = "block";
       cursor_blink_interval = "1 ease-in-out";
     };
-  } // (
-    if isLinux
-    then {
-      settings = {
-        linux_display_server = "x11";
-      };
-    }
-    else {}
-  );
+  };
 
   programs.neovim = with pkgs; import ./neovim.nix {
     inherit vimPlugins;
