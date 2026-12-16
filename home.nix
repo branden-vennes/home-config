@@ -141,9 +141,9 @@ in {
     };
 
     autoThemeFiles = {
-      light = "grass";
-      dark = "red_alert";
-      noPreference = "grass";
+      light = "3024_Day";
+      dark = "3024_Night";
+      noPreference = "3024_Day";
     };
 
     shellIntegration = {
