@@ -227,7 +227,7 @@ in {
   programs.gh = {
     enable = true;
     settings = {
-      pager = "cat";
+      pager = "glow";
       git_protocol = "https";
       editor = "nvim";
       prompt = "enabled";
